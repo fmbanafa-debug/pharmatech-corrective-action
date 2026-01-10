@@ -30,7 +30,7 @@ export default async function handler(req, res) {
 
   try {
     const googleResponse = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-latest-flash:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -42,7 +42,7 @@ export default async function handler(req, res) {
     
     // Check if Google itself is rate-limiting you
     if (googleResponse.status === 429) {
-      return res.status(429).json({ error: "Your free tier limit reached. Try again in a minute." });
+      return res.status(429).json({ error: "Google's free tier limit reached. Try again in a minute." });
     }
 
     return res.status(200).json(data);
